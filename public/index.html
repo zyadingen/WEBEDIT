@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعديل الملفات الشاملة - رفع وتحرير المستندات</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-file-pen"></i>
+      </div>
+      <span>معدل الملفات الاحترافي</span>
+    </a>
+    <div class="nav-links">
+      <a href="admin.html" class="nav-btn btn-admin">
+        <i class="fa-solid fa-lock"></i> لوحة التحكم
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>منصة <span>تعديل وتحرير الملفات</span> الشاملة</h1>
+      <p>ارفع ملفك واكتب التعديلات المطلوبة بدقة وسيقوم فريقنا المحترف بتنفيذها وتنسيقها وتسليمها لك بسرعة ودقة عالية.</p>
+    </header>
+
+    <!-- Upload Form Card -->
+    <div class="glass-card">
+      <form id="editRequestForm" enctype="multipart/form-data">
+        
+        <!-- Category & Client Info -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
+          
+          <div class="form-group">
+            <label for="clientName">
+              <i class="fa-solid fa-user" style="color: var(--primary);"></i> اسمك أو اسم المؤسسة
+            </label>
+            <input type="text" id="clientName" name="clientName" class="form-control" placeholder="أدخل اسمك هنا..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="clientContact">
+              <span class="required">*</span>
+              <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> وسيلة التواصل (واتساب / تليجرام / بريد)
+            </label>
+            <input type="text" id="clientContact" name="clientContact" class="form-control" placeholder="مثال: 01012345678 أو @username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editCategory">
+              <i class="fa-solid fa-layer-group" style="color: var(--accent-cyan);"></i> نوع التعديل المطلوب
+            </label>
+            <select id="editCategory" name="editCategory" class="form-control">
+              <option value="تعديل شامل وترتيب">تعديل وصياغة شاملة (Comprehensive Edit)</option>
+              <option value="تدقيق لغوي وإملائي">تدقيق لغوي وإملائي (Proofreading)</option>
+              <option value="تنسيق وتصميم المظهر">تنسيق وتعديل التصميم والهيكلة (Formatting)</option>
+              <option value="ترجمة معتمدة">ترجمة نصوص وملفات (Translation)</option>
+              <option value="تحويل صيغة ملف">تحويل صيغة الملف (File Conversion)</option>
+              <option value="تعديل صور ومستندات">تعديل صور أو مستندات ماسحة (Graphics/OCR)</option>
+              <option value="تعديل كود أو بيانات">تعديل كود برمجي أو جداول بيانات (Code/Excel)</option>
+              <option value="طلب خاص">طلب تعديل آخر</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline">
+              <i class="fa-solid fa-clock" style="color: #f59e0b;"></i> الموعد المتوقع للتسليم
+            </label>
+            <input type="text" id="deadline" name="deadline" class="form-control" placeholder="مثال: خلال 24 ساعة / عاجل">
+          </div>
+
+        </div>
+
+        <!-- File Drag & Drop Upload Zone -->
+        <div class="form-group" style="margin-top: 1rem;">
+          <label>
+            <span class="required">*</span>
+            <i class="fa-solid fa-cloud-arrow-up" style="color: var(--primary);"></i> رفع الملف المراد تعديله
+          </label>
+          
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" name="file" class="file-input" required>
+            <div class="upload-icon">
+              <i class="fa-solid fa-file-circle-plus"></i>
+            </div>
+            <div class="upload-title">اسحب الملف وأسقطه هنا أو اضغط للاختيار</div>
+            <div class="upload-sub">يدعم جميع أنواع الملفات (PDF, Word, Excel, PowerPoint, صور, أكواد, ZIP) حتى 100MB</div>
+          </div>
+
+          <!-- File Preview Card -->
+          <div class="file-preview" id="filePreview">
+            <div class="file-info">
+              <i class="fa-solid fa-file-lines file-icon"></i>
+              <div>
+                <div class="file-name" id="fileNameDisplay">filename.ext</div>
+                <div class="file-size" id="fileSizeDisplay">0 MB</div>
+              </div>
+            </div>
+            <button type="button" class="btn-remove-file" id="removeFileBtn" title="إزالة الملف">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Edit Instructions -->
+        <div class="form-group">
+          <label for="instructions">
+            <span class="required">*</span>
+            <i class="fa-solid fa-list-check" style="color: var(--accent);"></i> تفاصيل وشروط التعديل المطلوبة بالتفصيل
+          </label>
+          <textarea id="instructions" name="instructions" class="form-control" placeholder="اكتب هنا جميع التعديلات المطلوبة والتغييرات المراد تطبيقها على الملف بالتفصيل..." required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <i class="fa-solid fa-paper-plane"></i> إرسال طلب التعديل الآن
+        </button>
+
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Confirmation Tracking Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-card" style="text-align: center;">
+      <div style="font-size: 3.5rem; color: #10b981; margin-bottom: 1rem;">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="modal-title">تم إرسال طلب التعديل بنجاح!</h2>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">تم استلام ملفك وتفاصيل التعديل المطلوبة وسيبدأ العمل عليه فوراً.</p>
+      
+      <div class="tracking-box">
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">رقم التتبع الخاص بطلبك:</div>
+        <div class="tracking-code" id="modalTrackingId">#EDIT-XXXXX</div>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        سيتم التواصل معك عبر وسيلة التواصل المرفقة فور الانتهاء من التعديل.
+      </p>
+
+      <button type="button" class="btn-primary" id="closeModalBtn">
+        <i class="fa-solid fa-check"></i> حسناً، إغلاق
+      </button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
